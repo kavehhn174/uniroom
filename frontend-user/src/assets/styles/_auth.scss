@@ -1,0 +1,102 @@
+// Auth flows — dark-mode inputs, autofill, motion
+
+@keyframes ur-auth-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes ur-auth-field-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ur-auth-card {
+  animation: ur-auth-card-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.ur-auth-form {
+  > .p-message,
+  > .ur-field,
+  > .ur-form-actions,
+  > .ur-form-footer {
+    animation: ur-auth-field-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  @for $i from 1 through 14 {
+    > :nth-child(#{$i}) {
+      animation-delay: #{0.04 + $i * 0.05}s;
+    }
+  }
+}
+
+// Consistent PrimeVue fields inside auth cards
+.ur-auth-form {
+  .p-inputtext,
+  .p-password input {
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease,
+      background-color 0.2s ease;
+  }
+
+  .p-inputtext:focus,
+  .p-password.p-focus input,
+  .p-password input:focus {
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--p-primary-color) 22%, transparent);
+  }
+}
+
+.uniroom-dark {
+  color-scheme: dark;
+
+  .ur-auth-form {
+    .p-password.p-inputwrapper {
+      background: transparent;
+    }
+
+    .p-inputtext,
+    .p-inputtext.p-password-input,
+    .p-password .p-inputtext {
+      &:-webkit-autofill,
+      &:-webkit-autofill:hover,
+      &:-webkit-autofill:focus,
+      &:-webkit-autofill:active {
+        -webkit-box-shadow: 0 0 0 1000px var(--ur-surface-elevated) inset !important;
+        -webkit-text-fill-color: var(--ur-ink) !important;
+        caret-color: var(--ur-ink);
+        border-color: var(--ur-border);
+        transition: background-color 99999s ease-out 0s;
+      }
+    }
+
+    .p-inputotp-input {
+      background: var(--p-form-field-background);
+      color: var(--p-form-field-color);
+      border-color: var(--p-form-field-border-color);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ur-auth-card,
+  .ur-auth-form > * {
+    animation: none !important;
+  }
+
+  .ur-auth-form .p-inputtext,
+  .ur-auth-form .p-password input {
+    transition: none;
+  }
+}

@@ -1,0 +1,290 @@
+.ur-browse-layout {
+  display: grid;
+  gap: 1.5rem;
+
+  @media (min-width: 960px) {
+    grid-template-columns: minmax(16rem, 20rem) 1fr;
+    align-items: start;
+  }
+}
+
+.ur-browse-results {
+  min-width: 0;
+}
+
+.ur-browse-toolbar-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-bottom: 1rem;
+}
+
+.ur-browse-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.ur-browse-toolbar__meta {
+  font-size: 0.9375rem;
+  color: var(--p-text-muted-color);
+}
+
+.ur-browse-sort {
+  width: auto;
+  max-width: 10.5rem;
+  flex-shrink: 0;
+
+  :deep(.p-select-label) {
+    font-size: 0.8125rem;
+    padding: 0.3rem 0.45rem;
+  }
+
+  :deep(.p-select-dropdown) {
+    width: 1.75rem;
+  }
+}
+
+.ur-active-filters {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.ur-active-filters__label {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--p-text-muted-color);
+}
+
+.ur-active-filters__chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.ur-active-filters__chip {
+  font-size: 0.75rem !important;
+
+  :deep(.p-chip-label) {
+    font-weight: 500;
+  }
+}
+
+.ur-active-filters__clear {
+  border: none;
+  background: none;
+  padding: 0.2rem 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--p-primary-color);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+
+  &:hover {
+    color: var(--p-primary-600, var(--p-primary-color));
+  }
+}
+
+.ur-filters-panel {
+  position: sticky;
+  top: calc(var(--ur-header-height, 4rem) + 1rem);
+  padding: 1.25rem;
+  border: 1px solid var(--ur-border);
+  border-radius: var(--ur-radius-lg, 0.75rem);
+  background: var(--p-content-background);
+  max-height: calc(100dvh - var(--ur-header-height, 4rem) - 2rem);
+  overflow-y: auto;
+}
+
+.ur-filters-panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.ur-filters-panel__title {
+  margin: 0;
+  font-size: 1.125rem;
+  font-family: var(--ur-font-display);
+}
+
+.ur-filter-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.ur-filter-label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--p-text-muted-color);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.ur-filter-slider {
+  margin: 0.25rem 0 0.5rem;
+}
+
+.ur-filter-range-inputs {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.ur-filter-range-sep {
+  color: var(--p-text-muted-color);
+  font-size: 0.875rem;
+}
+
+// Filter Any/Yes/No — global selectors (:deep does not work in imported SCSS)
+.ur-filters-panel .ur-filter-tristate .p-selectbutton,
+.ur-filters-panel .ur-filter-type .p-selectbutton {
+  display: flex !important;
+  width: 100%;
+  gap: 0.25rem !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.ur-filters-panel .ur-filter-tristate .p-togglebutton,
+.ur-filters-panel .ur-filter-type .p-togglebutton {
+  flex: 1;
+  border: 1px solid var(--ur-border) !important;
+  border-radius: var(--ur-radius-md, 0.5rem) !important;
+  background: var(--p-content-background) !important;
+  color: var(--p-text-muted-color) !important;
+  box-shadow: none !important;
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.ur-filters-panel .ur-filter-tristate .p-togglebutton:hover,
+.ur-filters-panel .ur-filter-type .p-togglebutton:hover {
+  background: var(--p-content-hover-background) !important;
+  color: var(--p-text-color) !important;
+  border-color: var(--p-content-border-color) !important;
+}
+
+.ur-filters-panel .ur-filter-tristate .p-togglebutton.p-togglebutton-checked,
+.ur-filters-panel .ur-filter-tristate .p-togglebutton-checked,
+.ur-filters-panel .ur-filter-type .p-togglebutton.p-togglebutton-checked,
+.ur-filters-panel .ur-filter-type .p-togglebutton-checked {
+  background: var(--p-content-background) !important;
+  border-color: color-mix(in srgb, var(--p-primary-color) 45%, var(--ur-border)) !important;
+  color: var(--p-primary-color) !important;
+  font-weight: 600;
+}
+
+.ur-filters-panel .ur-filter-tristate .p-togglebutton-checked .p-togglebutton-content,
+.ur-filters-panel .ur-filter-tristate .p-togglebutton.p-togglebutton-checked .p-togglebutton-content,
+.ur-filters-panel .ur-filter-type .p-togglebutton-checked .p-togglebutton-content,
+.ur-filters-panel .ur-filter-type .p-togglebutton.p-togglebutton-checked .p-togglebutton-content {
+  background: color-mix(in srgb, var(--p-primary-color) 22%, var(--p-content-background)) !important;
+  color: var(--p-primary-color) !important;
+  box-shadow: none !important;
+}
+
+.ur-filters-panel .ur-filter-tristate .p-togglebutton .p-togglebutton-label,
+.ur-filters-panel .ur-filter-type .p-togglebutton .p-togglebutton-label {
+  color: inherit !important;
+}
+
+.ur-grid-listings-wrap {
+  position: relative;
+  min-height: 12rem;
+}
+
+.ur-grid-listings-wrap--refreshing .ur-grid-listings {
+  opacity: 0.45;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.ur-grid-listings-skeleton-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  pointer-events: none;
+}
+
+.listing-card-enter-active,
+.listing-card-leave-active {
+  transition:
+    opacity 0.28s ease,
+    transform 0.28s ease;
+}
+
+.listing-card-enter-from,
+.listing-card-leave-to {
+  opacity: 0;
+  transform: translateY(0.5rem);
+}
+
+.listing-card-move {
+  transition: transform 0.28s ease;
+}
+
+.uniroom-dark .ur-active-filters__chip :deep(.p-chip) {
+  background: var(--p-content-background);
+  border: 1px solid var(--ur-border);
+  color: var(--p-text-color);
+}
+
+// Dark mode: PrimeVue Select overlay (sort + neighborhood)
+.uniroom-dark {
+  .p-select-overlay,
+  .p-select-list-container {
+    background: var(--p-content-background);
+    border-color: var(--p-content-border-color);
+    color: var(--p-text-color);
+  }
+
+  .p-select-option {
+    color: var(--p-text-color);
+  }
+
+  .p-select-option:not(.p-disabled).p-focus,
+  .p-select-option:not(.p-disabled):hover {
+    background: var(--p-content-hover-background);
+    color: var(--p-text-hover-color);
+  }
+
+  .p-select-option.p-select-option-selected,
+  .p-select-option.p-select-option-selected.p-focus {
+    background: color-mix(in srgb, var(--p-primary-color) 22%, var(--p-content-background));
+    color: var(--p-text-hover-color);
+  }
+
+  .p-select-label,
+  .p-select-dropdown {
+    color: var(--p-text-color);
+  }
+
+  .p-datepicker-panel {
+    background: var(--p-content-background);
+    border-color: var(--p-content-border-color);
+    color: var(--p-text-color);
+  }
+
+  .p-datepicker-day:not(.p-disabled):hover,
+  .p-datepicker-day-selected {
+    background: var(--p-content-hover-background);
+    color: var(--p-text-hover-color);
+  }
+}
