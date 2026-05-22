@@ -1,0 +1,8 @@
+// PrimeVue toast — readable detail text in UniRoom dark palette
+
+.uniroom-dark .p-toast-message {
+  .p-toast-detail {
+    color: var(--p-surface-800);
+    opacity: 0.95;
+  }
+}

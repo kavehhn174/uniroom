@@ -1,0 +1,10 @@
+{
+  "services": {
+    "backend": true,
+    "frontend-user": true,
+    "frontend-admin": false,
+    "mongo": true,
+    "postgres": true,
+    "redis": true
+  }
+}
