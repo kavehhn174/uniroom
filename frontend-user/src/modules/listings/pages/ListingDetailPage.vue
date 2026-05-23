@@ -6,7 +6,10 @@ import Divider from 'primevue/divider'
 import AppPage from '@/components/common/AppPage.vue'
 import ErrorState from '@/components/common/ErrorState.vue'
 import PageSkeleton from '@/components/common/PageSkeleton.vue'
+import Button from 'primevue/button'
 import ListingBadgeList from '@/components/listings/ListingBadgeList.vue'
+import ListingSafetyBanner from '@/components/listings/ListingSafetyBanner.vue'
+import ReportListingDialog from '@/components/listings/ReportListingDialog.vue'
 import SaveListingButton from '@/components/listings/SaveListingButton.vue'
 import { listingsApi } from '@/services/api'
 import { unwrapApiData } from '@/services/api/unwrap'
@@ -19,6 +22,7 @@ const route = useRoute()
 const listing = ref<ListingDetail | null>(null)
 const loading = ref(true)
 const error = ref<string | null>(null)
+const reportDialogVisible = ref(false)
 
 const id = computed(() => String(route.params.id))
 
@@ -50,6 +54,23 @@ onMounted(async () => {
     :title="listing.neighborhood || listing.city"
     :description="`${listing.city} · ${listing.propertyType === 'room' ? 'Room' : 'House'} · ${formatEur(listing.rentPrice)}/mo`"
   >
+    <ListingSafetyBanner />
+
+    <div class="ur-detail-actions">
+      <Button
+        label="Report this Ad"
+        icon="pi pi-flag"
+        severity="danger"
+        outlined
+        @click="reportDialogVisible = true"
+      />
+    </div>
+
+    <ReportListingDialog
+      v-model:visible="reportDialogVisible"
+      :listing-id="listing.id"
+    />
+
     <div class="ur-detail-grid">
       <section class="ur-detail-media">
         <div v-if="listing.photos.length" class="ur-detail-gallery">
@@ -120,6 +141,10 @@ onMounted(async () => {
 </template>
 
 <style scoped lang="scss">
+.ur-detail-actions {
+  margin-bottom: 1rem;
+}
+
 .ur-detail-media {
   position: relative;
 }

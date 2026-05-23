@@ -30,6 +30,18 @@ export const publicRoutes: RouteRecordRaw[] = [
         component: () => import('@/modules/settings/pages/PublicProfilePage.vue'),
         meta: { title: 'User profile' },
       },
+      {
+        path: 'terms',
+        name: ROUTE_NAMES.TERMS,
+        component: () => import('@/modules/legal/pages/TermsPage.vue'),
+        meta: { title: 'Terms and Conditions' },
+      },
+      {
+        path: 'privacy',
+        name: ROUTE_NAMES.PRIVACY,
+        component: () => import('@/modules/legal/pages/PrivacyPage.vue'),
+        meta: { title: 'Privacy Policy' },
+      },
     ],
   },
 ]

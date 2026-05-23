@@ -16,6 +16,8 @@ export const ROUTE_NAMES = {
   FOLDERS: 'folders',
   PROFILE_SETTINGS: 'profile-settings',
   ACCOUNT_SETTINGS: 'account-settings',
+  TERMS: 'terms',
+  PRIVACY: 'privacy',
 } as const
 
 export type RouteName = (typeof ROUTE_NAMES)[keyof typeof ROUTE_NAMES]

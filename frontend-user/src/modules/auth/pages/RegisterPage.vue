@@ -2,6 +2,7 @@
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import Button from 'primevue/button'
+import Checkbox from 'primevue/checkbox'
 import Message from 'primevue/message'
 import AuthCard from '@/components/auth/AuthCard.vue'
 import AuthFormField from '@/components/auth/AuthFormField.vue'
@@ -45,7 +46,12 @@ const { values, submitting, validate, touch, fieldError } = useFormState<Registe
       (v) => (minLength(String(v), 6) ? null : 'At least 6 characters'),
     ],
     passwordConfirmation: [(v) => (required(v) ? null : 'Confirm your password')],
-    acceptTerms: [(v) => (v === true ? null : 'You must accept the terms')],
+    acceptTerms: [
+      (v) =>
+        v === true
+          ? null
+          : 'You must agree to the Terms and Conditions and acknowledge the Privacy Policy',
+    ],
   },
 )
 
@@ -55,7 +61,12 @@ async function onSubmit() {
     apiError.value = 'Passwords do not match'
     return
   }
-  if (!validate()) return
+  if (!validate()) {
+    ;(['displayName', 'email', 'password', 'passwordConfirmation', 'acceptTerms'] as const).forEach(
+      (field) => touch(field),
+    )
+    return
+  }
 
   submitting.value = true
   try {
@@ -126,13 +137,30 @@ async function onSubmit() {
           @blur="touch('passwordConfirmation')"
         />
 
-        <AuthFormField
-          v-model="values.acceptTerms"
-          label="I agree to the terms of use and privacy policy"
-          name="acceptTerms"
-          type="checkbox"
-          :error="fieldError('acceptTerms')"
-        />
+        <div class="ur-field" :class="{ 'ur-field--error': fieldError('acceptTerms') }">
+          <div class="ur-field__checkbox-row">
+            <Checkbox
+              v-model="values.acceptTerms"
+              input-id="acceptTerms"
+              :binary="true"
+              @blur="touch('acceptTerms')"
+            />
+            <label for="acceptTerms" class="ur-field__label ur-field__label--inline">
+              I agree to the
+              <RouterLink :to="{ name: ROUTE_NAMES.TERMS }" target="_blank" rel="noopener">
+                Terms and Conditions
+              </RouterLink>
+              and acknowledge the
+              <RouterLink :to="{ name: ROUTE_NAMES.PRIVACY }" target="_blank" rel="noopener">
+                Privacy Policy
+              </RouterLink>
+              .
+            </label>
+          </div>
+          <small v-if="fieldError('acceptTerms')" class="ur-field__error">
+            {{ fieldError('acceptTerms') }}
+          </small>
+        </div>
 
         <div class="ur-form-actions">
           <Button
@@ -152,3 +180,22 @@ async function onSubmit() {
     </AuthCard>
   </div>
 </template>
+
+<style scoped lang="scss">
+.ur-field__checkbox-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.ur-field__label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.45;
+  cursor: pointer;
+}
+
+.ur-field__error {
+  color: var(--p-red-500);
+}
+</style>
